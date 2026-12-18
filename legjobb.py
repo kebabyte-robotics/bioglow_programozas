@@ -186,8 +186,6 @@ async def futas_1(): #létrehozunk egy futas_1 nevü függvényt, azért async, 
     await bal_feltet(-290)
     await egyenes(72, legkisebb_sebesseg=700)
     await wait(700)
-    await egyenes(-30)
-    await egyenes(35, legkisebb_sebesseg=472)
     await egyenes(-89)
     await kanyarodas(-90)
     await egyenes(-270, legnagyobb_sebesseg=950)
