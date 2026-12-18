@@ -173,31 +173,6 @@ async def futas_1(): #létrehozunk egy futas_1 nevü függvényt, azért async, 
     jobb.reset_angle(0) #a jobb szögét 0-ra állítjuk
     await wait(200) #várj 200 millimásodpercet
     #await kanyarodas(-30)
-    await egyenes(-360, legnagyobb_sebesseg=1200)
-    await egyenes(259)
-    await kanyarodas(61.5)
-    await jobb_feltet(-315)
-    await egyenes(-405, legnagyobb_sebesseg=900)
-    await egyenes(8)
-    await jobb_feltet(140, speed=800, timeout=700)
-    await egyenes(30)
-    await jobb_feltet(72)
-    await egyenes(140)
-    await kanyarodas(120)
-    await egyenes(478, legnagyobb_sebesseg=1000)
-    await kanyarodas(-45)
-    await bal_feltet(120)
-    await egyenes(142)
-    await bal_feltet(-120)
-    await egyenes(-172)
-    await kanyarodas(45)
-    await egyenes(-650, legnagyobb_sebesseg=2000)
-
-async def futas_2(): #létrehozunk egy futas_2 nevü függvényt, azért async, hogy közben más mozgás is le tudjon futni
-    hub.imu.reset_heading(0) #a gyro értékét 0-ra állítjuk
-    bal.reset_angle(0) #a bal szögét 0-ra állítjuk
-    jobb.reset_angle(0) #a jobb szögét 0-ra állítjuk
-    await wait(200) #várj 200 millimásodpercet
     await egyenes(150)
     await kanyarodas(45)
     await egyenes(480)
@@ -209,8 +184,8 @@ async def futas_2(): #létrehozunk egy futas_2 nevü függvényt, azért async, 
     await multitask(bal_feltet(290), jobb_feltet(300))
     await egyenes(130)
     await bal_feltet(-290)
-    await egyenes(72, legkisebb_sebesseg=500)
-    await wait(1000)
+    await egyenes(72, legkisebb_sebesseg=700)
+    await wait(700)
     await egyenes(-30)
     await egyenes(35, legkisebb_sebesseg=472)
     await egyenes(-89)
@@ -220,6 +195,30 @@ async def futas_2(): #létrehozunk egy futas_2 nevü függvényt, azért async, 
     await kanyarodas(-45)
     await egyenes(700, legkisebb_sebesseg=1500)
 
+async def futas_2(): #létrehozunk egy futas_2 nevü függvényt, azért async, hogy közben más mozgás is le tudjon futni
+    hub.imu.reset_heading(0) #a gyro értékét 0-ra állítjuk
+    bal.reset_angle(0) #a bal szögét 0-ra állítjuk
+    jobb.reset_angle(0) #a jobb szögét 0-ra állítjuk
+    await wait(200) #várj 200 millimásodpercet
+    await egyenes(-360, legnagyobb_sebesseg=1100)
+    await egyenes(265)
+    await kanyarodas(61.5)
+    await jobb_feltet(-315)
+    await egyenes(-410, legnagyobb_sebesseg=600)
+    await jobb_feltet(140, speed=800, timeout=700)
+    await egyenes(35)
+    await jobb_feltet(72, timeout=500)
+    await egyenes(140)
+    await kanyarodas(120)
+    await egyenes(472, legnagyobb_sebesseg=1000)
+    await kanyarodas(-45)
+    await bal_feltet(120)
+    await egyenes(142)
+    await bal_feltet(-120)
+    await egyenes(-142)
+    await kanyarodas(45)
+    await egyenes(-650, legnagyobb_sebesseg=2000)
+
 async def futas_3(): #létrehozunk egy futas_3 nevü függvényt, azért async, hogy közben más mozgás is le tudjon futni
     hub.imu.reset_heading(0) #a gyro értékét 0-ra állítjuk
     bal.reset_angle(0) #a bal szögét 0-ra állítjuk
@@ -228,31 +227,25 @@ async def futas_3(): #létrehozunk egy futas_3 nevü függvényt, azért async, 
     await egyenes(650, legnagyobb_sebesseg=900, lassitas=90)
     await kanyarodas(-36)
     await egyenes(29)
-    await kanyarodas(-29)
-    await egyenes(-29)
-    await kanyarodas(70)
+    await kanyarodas(-31)
+    await egyenes(-22)
+    await kanyarodas(72)
     await egyenes(-100)
     await kanyarodas(-90)
     await egyenes(242)
     await kanyarodas(66.7)
-    await multitask(jobb_feltet(-220), egyenes(225, legnagyobb_sebesseg=850))
+    await multitask(bal_feltet(172, speed=200), egyenes(236, legnagyobb_sebesseg=750))
     await wait(500)
-    await egyenes(80)
-    await kanyarodas(-24)
-    await jobb_feltet(82, speed=100)
-    await kanyarodas(-35)
-    await egyenes(305)
-    await kanyarodas(30)
-    await egyenes(200, legnagyobb_sebesseg=200)
-    await egyenes(-72)
-    await kanyarodas(90)
-    await egyenes(142)
-    await multitask(kanyarodas(-85), bal_feltet(180))
-    await egyenes(55)
-    await bal_feltet(-180, speed=700)
-    await egyenes(-89)
-    await kanyarodas(72)
-    await egyenes(800, legnagyobb_sebesseg=1000)
+    await egyenes(78)
+    await bal_feltet(-100, speed=200)
+    await kanyarodas(-60)
+    await egyenes(285)
+    await multitask(kanyarodas(33), jobb_feltet(-220, timeout=650))
+    await egyenes(216, legnagyobb_sebesseg=200)
+    await jobb_feltet(120)
+    await egyenes(-116)
+    await kanyarodas(81)
+    await egyenes(1000, legnagyobb_sebesseg=2000)
 
 async def futas_4(): #létrehozunk egy futas_4 nevü függvényt, azért async, hogy közben más mozgás is le tudjon futni
     hub.imu.reset_heading(0) #a gyro értékét 0-ra állítjuk
@@ -283,7 +276,7 @@ async def futas_4(): #létrehozunk egy futas_4 nevü függvényt, azért async, 
     await egyenes(-85)
     await kanyarodas(79)
     await egyenes(700, legnagyobb_sebesseg=2000)
-    await egyenes(2000, legnagyobb_sebesség=2000)
+    await egyenes(2000, legnagyobb_sebesseg=2000)
 
 async def futas_5(): #létrehozunk egy futas_5 nevü függvényt, azért async, hogy közben más mozgás is le tudjon futni
     hub.imu.reset_heading(0) #a gyro értékét 0-ra állítjuk
@@ -291,38 +284,17 @@ async def futas_5(): #létrehozunk egy futas_5 nevü függvényt, azért async, 
     jobb.reset_angle(0) #a jobb szögét 0-ra állítjuk
     await wait(200) #várj 200 millimásodpercet
     await egyenes (450, legnagyobb_sebesseg=500)
-    await egyenes(-100)
-    await egyenes(42)
+    await egyenes(-100, legnagyobb_sebesseg=600)
+    await egyenes(42, legnagyobb_sebesseg=650)
     await bal_feltet(430)
-    await egyenes(-400)
+    await egyenes(-400, legnagyobb_sebesseg=999)
 
 async def futas_6(): #létrehozunk egy futas_0 nevü függvényt, azért async, hogy közben más mozgás is le tudjon futni
     hub.imu.reset_heading(0) #a gyro értékét 0-ra állítjuk
     bal.reset_angle(0) #a bal szögét 0-ra állítjuk
     jobb.reset_angle(0) #a jobb szögét 0-ra állítjuk
     await wait(200) #várj 200 millimásodpercet
-    await egyenes(650, legnagyobb_sebesseg=900, lassitas=90)
-    await kanyarodas(-36)
-    await egyenes(29)
-    await kanyarodas(-31)
-    await egyenes(-22)
-    await kanyarodas(72)
-    await egyenes(-100)
-    await kanyarodas(-90)
-    await egyenes(242)
-    await kanyarodas(66.7)
-    await multitask(bal_feltet(172, speed=200), egyenes(236, legnagyobb_sebesseg=750))
-    await wait(500)
-    await egyenes(78)
-    await bal_feltet(-100, speed=200)
-    await kanyarodas(-60)
-    await egyenes(285)
-    await multitask(kanyarodas(33), jobb_feltet(-220, timeout=650))
-    await egyenes(216, legnagyobb_sebesseg=200)
-    await jobb_feltet(120)
-    await egyenes(-116)
-    await kanyarodas(81)
-    await egyenes(1000, legnagyobb_sebesseg=2000)
+    
     
 futas = 0 #létrehozunk egy futas nevű változót aminek 0 értéket adunk és ez később azt jelzi, hogy melyik futásnál tart a robot
 futasok = [futas_1, futas_2, futas_3, futas_4, futas_5, futas_6] #létrehozunk egy futasok nevű tömböt aminek futas_0, futas_1, futas_2, futas_3, futas_4, futas_5 értéket adunk és ez később azt jelzi, hogy melyik futások vannak
